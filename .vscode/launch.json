@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C: debug active file",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/active",
+      "cwd": "${workspaceFolder}",
+      "args": [],
+      "terminal": "integrated",
+      "preLaunchTask": "C: build active file"
+    }
+  ]
+}

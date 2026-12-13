@@ -1,0 +1,15 @@
+{
+  "C_Cpp.default.cStandard": "c17",
+  "C_Cpp.default.compilerPath": "/usr/bin/clang",
+  "C_Cpp.default.includePath": ["${workspaceFolder}/**"],
+  "C_Cpp.default.compilerArgs": ["-Wall", "-Wextra", "-Wpedantic"],
+  "C_Cpp.errorSquiggles": "enabled",
+  "[c]": {
+    "editor.defaultFormatter": "ms-vscode.cpptools",
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true
+  },
+  "files.associations": {"*.h": "c"},
+  "files.exclude": {"**/*.dSYM": true},
+  "search.exclude": {"build": true}
+}
