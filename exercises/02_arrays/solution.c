@@ -2,9 +2,16 @@
 
 size_t count_even(const int *values, size_t count) {
     /* TODO: count values divisible by 2, including negative even values. */
-    (void)values;
-    (void)count;
-    return 0;
+
+    size_t even_count = 0;
+
+    for (size_t i = 0; i < count; i++) {
+
+        if (values[i] % 2 == 0)
+            even_count++;
+    }
+
+    return even_count;
 }
 
 void reverse_array(int *values, size_t count) {

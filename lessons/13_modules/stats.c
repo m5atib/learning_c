@@ -16,5 +16,30 @@ bool stats_mean(const double *values, size_t count, double *result) {
         }
     }
     *result = total / (double)count;
+
+    return true;
+}
+
+bool stats_min(const double *values, size_t count, double *result) {
+    if (values == NULL || count == 0 || result == NULL) {
+        return false;
+    }
+
+    if (!isfinite(values[0])) {
+        return false;
+    }
+    double min = values[0];
+
+    for (size_t i = 1; i < count; i++) {
+        if (!isfinite(values[i])) {
+            return false;
+        }
+
+        if (values[i] < min) {
+            min = values[i];
+        }
+    }
+
+    *result = min;
     return true;
 }

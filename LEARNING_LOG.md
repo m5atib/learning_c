@@ -1,8 +1,8 @@
 # My C learning log
 
-Current lesson: 01
+Current lesson: 03 (started)
 
-Next small step: change the greeting in playground/main.c and run `make run`.
+Next small step: run lessons/03_input/practice_age.c with 0, 130, -1, 131, abc, 20abc, and an empty line. Explain end == line, *end != '\0', and the age range check; then write the validation yourself.
 
 ## Session template
 

@@ -4,10 +4,12 @@ int main(void) {
     // All provided run commands use the workspace directory as cwd.
     const char *path = "build/lesson_notes.txt";
     FILE *file = fopen(path, "w");
+
     if (file == NULL) {
         perror("open for writing");
         return 1;
     }
+
     int write_failed = fputs("Learning C, one program at a time.\n", file) == EOF;
     int close_failed = fclose(file) == EOF;
     if (write_failed || close_failed) {

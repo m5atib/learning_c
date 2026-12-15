@@ -1,5 +1,5 @@
-#include "solution.h"
 #include "../../tests/test_support.h"
+#include "solution.h"
 #include <limits.h>
 
 int main(void) {
@@ -20,5 +20,8 @@ int main(void) {
     CHECK(sum_to_n(1) == 1);
     CHECK(sum_to_n(5) == 15);
     CHECK(sum_to_n(1000) == 500500);
+    CHECK(max_of_two(0, -5) == 0);
+    CHECK(clamp(-20, -10, -2) == -10);
+    CHECK(sum_to_n(10) == 55);
     return test_summary(failures);
 }

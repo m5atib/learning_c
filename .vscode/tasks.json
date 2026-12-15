@@ -1,56 +1,127 @@
 {
-  "version": "2.0.0",
-  "tasks": [
-    {
-      "label": "C: build active file",
-      "type": "process",
-      "command": "bash",
-      "args": ["${workspaceFolder}/scripts/build-active.sh", "${file}"],
-      "options": {"cwd": "${workspaceFolder}"},
-      "group": {"kind": "build", "isDefault": true},
-      "problemMatcher": ["$gcc"]
-    },
-    {
-      "label": "C: run active file",
-      "type": "process",
-      "command": "${workspaceFolder}/build/active",
-      "dependsOn": "C: build active file",
-      "options": {"cwd": "${workspaceFolder}"},
-      "problemMatcher": [],
-      "presentation": {"reveal": "always", "focus": true}
-    },
-    {
-      "label": "C: test examples",
-      "type": "process",
-      "command": "make",
-      "args": ["test"],
-      "options": {"cwd": "${workspaceFolder}"},
-      "group": {"kind": "test", "isDefault": true},
-      "problemMatcher": ["$gcc"]
-    },
-    {
-      "label": "C: check all lessons",
-      "type": "process",
-      "command": "make",
-      "args": ["check"],
-      "options": {"cwd": "${workspaceFolder}"},
-      "problemMatcher": ["$gcc"]
-    },
-    {
-      "label": "C: test current exercise",
-      "type": "process",
-      "command": "bash",
-      "args": ["${workspaceFolder}/scripts/test-exercise.sh", "${fileDirnameBasename}"],
-      "options": {"cwd": "${workspaceFolder}"},
-      "problemMatcher": ["$gcc"]
-    },
-    {
-      "label": "C: sanitize active file",
-      "type": "process",
-      "command": "make",
-      "args": ["sanitize", "FILE=${file}"],
-      "options": {"cwd": "${workspaceFolder}"},
-      "problemMatcher": ["$gcc"]
-    }
-  ]
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "C: build active file",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder}/scripts/build-active.sh",
+                "${file}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "C: run active file",
+            "type": "process",
+            "command": "${workspaceFolder}/build/active",
+            "dependsOn": "C: build active file",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "focus": true
+            }
+        },
+        {
+            "label": "C: test examples",
+            "type": "process",
+            "command": "make",
+            "args": [
+                "test"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "C: check all lessons",
+            "type": "process",
+            "command": "make",
+            "args": [
+                "check"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "C: test current exercise",
+            "type": "process",
+            "command": "bash",
+            "args": [
+                "${workspaceFolder}/scripts/test-exercise.sh",
+                "${fileDirnameBasename}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "C: sanitize active file",
+            "type": "process",
+            "command": "make",
+            "args": [
+                "sanitize",
+                "FILE=${file}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "type": "cppbuild",
+            "label": "C/C++: clang build active file",
+            "command": "/usr/bin/clang",
+            "args": [
+                "-fcolor-diagnostics",
+                "-fansi-escape-codes",
+                "-g",
+                "${file}",
+                "-o",
+                "${fileDirname}/${fileBasenameNoExtension}",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Task generated by Debugger."
+        }
+    ]
 }
