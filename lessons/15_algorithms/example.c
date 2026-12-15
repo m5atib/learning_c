@@ -19,7 +19,7 @@ static bool binary_search(const int values[], size_t count, int target, size_t *
     size_t low = 0;
     size_t high = count; // Half-open range [low, high), safe even for count == 0.
     while (low < high) {
-        size_t middle = low + (high - low) / 2;
+        size_t middle = low + (high - low) / 2; // safty, to avoid exceeding size limits
         if (values[middle] == target) {
             *index = middle;
             return true;
